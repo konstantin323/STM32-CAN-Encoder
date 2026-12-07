@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1080" viewBox="0 0 2400 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Схема подключения STM32F429ZI, энкодера LPD3806 и CAN-трансиверов MCP2551</title>
+  <desc id="desc">Две платы STM32F429ZI соединены по CAN через два трансивера MCP2551. Энкодер подключён к передающей плате. Логические линии от принимающей платы к CTX и CRX показаны прямыми горизонтальными линиями.</desc>
+  <defs>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2878c7"/>
+    </marker>
+    <marker id="arrowSignal" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#16836b"/>
+    </marker>
+    <style>
+      .heading { font: 700 38px Arial, "DejaVu Sans", sans-serif; fill: #182638; }
+      .subheading { font: 400 21px Arial, "DejaVu Sans", sans-serif; fill: #526174; }
+      .device-title { font: 700 27px Arial, "DejaVu Sans", sans-serif; fill: #182638; }
+      .device-sub { font: 400 18px Arial, "DejaVu Sans", sans-serif; fill: #526174; }
+      .pin { font: 700 19px Arial, "DejaVu Sans", sans-serif; fill: #243447; }
+      .pin-small { font: 600 16px Arial, "DejaVu Sans", sans-serif; fill: #526174; }
+      .note-title { font: 700 20px Arial, "DejaVu Sans", sans-serif; fill: #182638; }
+      .note-text { font: 400 17px Arial, "DejaVu Sans", sans-serif; fill: #39495d; }
+      .wire-encoder { stroke: #2878c7; stroke-width: 5; fill: none; }
+      .wire-logic { stroke: #16836b; stroke-width: 5; fill: none; }
+      .wire-can-h { stroke: #2878c7; stroke-width: 6; fill: none; }
+      .wire-can-l { stroke: #d18a25; stroke-width: 6; fill: none; }
+      .dot-blue { fill: #2878c7; }
+      .dot-green { fill: #16836b; }
+      .dot-can-h { fill: #2878c7; }
+      .dot-can-l { fill: #d18a25; }
+      .mcu { fill: #eaf3ff; stroke: #547da8; stroke-width: 3; }
+      .encoder { fill: #f2edff; stroke: #8774b6; stroke-width: 3; }
+      .transceiver { fill: #fff5df; stroke: #b48b48; stroke-width: 3; }
+      .pinbox { fill: #ffffff; stroke: #c5d0dc; stroke-width: 1.5; }
+      .note { fill: #f7f9fc; stroke: #d5dde7; stroke-width: 2; }
+    </style>
+  </defs>
+
+  <rect width="2400" height="1080" fill="#ffffff"/>
+  <text x="100" y="78" class="heading">Схема подключения STM32F429ZI, LPD3806 и CAN через MCP2551</text>
+  <text x="100" y="122" class="subheading">Сигнальные линии показаны отдельно; подключения RX к CTX и CRX выполнены прямыми горизонтальными отрезками.</text>
+
+  <!-- Прямые линии энкодера -->
+  <line x1="360" y1="440" x2="470" y2="440" class="wire-encoder" marker-end="url(#arrowBlue)"/>
+  <line x1="360" y1="510" x2="470" y2="510" class="wire-encoder" marker-end="url(#arrowBlue)"/>
+
+  <!-- Логические линии TX -->
+  <line x1="860" y1="580" x2="1010" y2="580" class="wire-logic" marker-end="url(#arrowSignal)"/>
+  <line x1="1010" y1="650" x2="860" y2="650" class="wire-logic" marker-end="url(#arrowSignal)"/>
+
+  <!-- Дифференциальная CAN-шина -->
+  <line x1="1250" y1="440" x2="1500" y2="440" class="wire-can-h"/>
+  <line x1="1250" y1="510" x2="1500" y2="510" class="wire-can-l"/>
+
+  <!-- Логические линии RX: строго прямые, без изгибов и пересечений -->
+  <line x1="1880" y1="580" x2="1740" y2="580" class="wire-logic" marker-end="url(#arrowSignal)"/>
+  <line x1="1740" y1="650" x2="1880" y2="650" class="wire-logic" marker-end="url(#arrowSignal)"/>
+
+  <!-- Энкодер -->
+  <rect x="100" y="330" width="260" height="360" rx="22" class="encoder"/>
+  <text x="230" y="382" text-anchor="middle" class="device-title">Энкодер</text>
+  <text x="230" y="414" text-anchor="middle" class="device-sub">LPD3806-600BM</text>
+  <rect x="125" y="420" width="210" height="40" rx="8" class="pinbox"/>
+  <text x="145" y="447" class="pin">A</text>
+  <rect x="125" y="490" width="210" height="40" rx="8" class="pinbox"/>
+  <text x="145" y="517" class="pin">B</text>
+  <rect x="125" y="565" width="210" height="42" rx="8" class="pinbox"/>
+  <text x="145" y="593" class="pin">VCC  +5 В</text>
+  <rect x="125" y="620" width="210" height="42" rx="8" class="pinbox"/>
+  <text x="145" y="648" class="pin">GND</text>
+
+  <!-- STM32 TX -->
+  <rect x="470" y="250" width="390" height="500" rx="24" class="mcu"/>
+  <text x="665" y="310" text-anchor="middle" class="device-title">STM32F429ZI</text>
+  <text x="665" y="342" text-anchor="middle" class="device-sub">NUCLEO-F429ZI · TX</text>
+  <text x="495" y="400" class="pin-small">Энкодер</text>
+  <rect x="490" y="420" width="190" height="40" rx="8" class="pinbox"/>
+  <text x="510" y="447" class="pin">PD12 · TIM4_CH1</text>
+  <rect x="490" y="490" width="190" height="40" rx="8" class="pinbox"/>
+  <text x="510" y="517" class="pin">PD13 · TIM4_CH2</text>
+  <text x="690" y="540" class="pin-small">CAN1</text>
+  <rect x="665" y="560" width="175" height="40" rx="8" class="pinbox"/>
+  <text x="680" y="587" class="pin">PD1 · CAN1_TX</text>
+  <rect x="665" y="630" width="175" height="40" rx="8" class="pinbox"/>
+  <text x="680" y="657" class="pin">PD0 · CAN1_RX</text>
+  <text x="665" y="710" text-anchor="middle" class="device-sub">PC13 · кнопка обнуления</text>
+
+  <!-- MCP2551 TX -->
+  <rect x="1010" y="350" width="240" height="350" rx="20" class="transceiver"/>
+  <text x="1130" y="402" text-anchor="middle" class="device-title">MCP2551</text>
+  <text x="1130" y="430" text-anchor="middle" class="device-sub">трансивер TX</text>
+  <rect x="1025" y="420" width="100" height="40" rx="8" class="pinbox" opacity="0"/>
+  <rect x="1135" y="420" width="100" height="40" rx="8" class="pinbox"/>
+  <text x="1185" y="447" text-anchor="middle" class="pin">CANH</text>
+  <rect x="1135" y="490" width="100" height="40" rx="8" class="pinbox"/>
+  <text x="1185" y="517" text-anchor="middle" class="pin">CANL</text>
+  <rect x="1025" y="560" width="100" height="40" rx="8" class="pinbox"/>
+  <text x="1075" y="587" text-anchor="middle" class="pin">CTX</text>
+  <rect x="1025" y="630" width="100" height="40" rx="8" class="pinbox"/>
+  <text x="1075" y="657" text-anchor="middle" class="pin">CRX</text>
+
+  <!-- MCP2551 RX -->
+  <rect x="1500" y="350" width="240" height="350" rx="20" class="transceiver"/>
+  <text x="1620" y="402" text-anchor="middle" class="device-title">MCP2551</text>
+  <text x="1620" y="430" text-anchor="middle" class="device-sub">трансивер RX</text>
+  <rect x="1515" y="420" width="100" height="40" rx="8" class="pinbox"/>
+  <text x="1565" y="447" text-anchor="middle" class="pin">CANH</text>
+  <rect x="1515" y="490" width="100" height="40" rx="8" class="pinbox"/>
+  <text x="1565" y="517" text-anchor="middle" class="pin">CANL</text>
+  <rect x="1615" y="560" width="110" height="40" rx="8" class="pinbox"/>
+  <text x="1670" y="587" text-anchor="middle" class="pin">CTX</text>
+  <rect x="1615" y="630" width="110" height="40" rx="8" class="pinbox"/>
+  <text x="1670" y="657" text-anchor="middle" class="pin">CRX</text>
+
+  <!-- STM32 RX -->
+  <rect x="1880" y="250" width="390" height="500" rx="24" class="mcu"/>
+  <text x="2075" y="310" text-anchor="middle" class="device-title">STM32F429ZI</text>
+  <text x="2075" y="342" text-anchor="middle" class="device-sub">NUCLEO-F429ZI · RX</text>
+  <text x="1900" y="540" class="pin-small">CAN1</text>
+  <rect x="1900" y="560" width="190" height="40" rx="8" class="pinbox"/>
+  <text x="1920" y="587" class="pin">PD1 · CAN1_TX</text>
+  <rect x="1900" y="630" width="190" height="40" rx="8" class="pinbox"/>
+  <text x="1920" y="657" class="pin">PD0 · CAN1_RX</text>
+  <text x="2075" y="710" text-anchor="middle" class="device-sub">приём и расчёт угла</text>
+
+  <!-- Точки подключения -->
+  <circle cx="470" cy="440" r="6" class="dot-blue"/>
+  <circle cx="470" cy="510" r="6" class="dot-blue"/>
+  <circle cx="860" cy="580" r="6" class="dot-green"/>
+  <circle cx="860" cy="650" r="6" class="dot-green"/>
+  <circle cx="1010" cy="580" r="6" class="dot-green"/>
+  <circle cx="1010" cy="650" r="6" class="dot-green"/>
+  <circle cx="1250" cy="440" r="6" class="dot-can-h"/>
+  <circle cx="1500" cy="440" r="6" class="dot-can-h"/>
+  <circle cx="1250" cy="510" r="6" class="dot-can-l"/>
+  <circle cx="1500" cy="510" r="6" class="dot-can-l"/>
+  <circle cx="1880" cy="580" r="6" class="dot-green"/>
+  <circle cx="1880" cy="650" r="6" class="dot-green"/>
+  <circle cx="1740" cy="580" r="6" class="dot-green"/>
+  <circle cx="1740" cy="650" r="6" class="dot-green"/>
+
+  <text x="1375" y="420" text-anchor="middle" class="pin" fill="#2878c7">CANH</text>
+  <text x="1375" y="492" text-anchor="middle" class="pin" fill="#d18a25">CANL</text>
+
+  <!-- Пояснения -->
+  <rect x="100" y="810" width="700" height="190" rx="18" class="note"/>
+  <text x="130" y="850" class="note-title">ПИТАНИЕ И ОБЩАЯ ЗЕМЛЯ</text>
+  <text x="130" y="888" class="note-text">Энкодер: VCC = +5 В, GND = общая земля.</text>
+  <text x="130" y="920" class="note-text">MCP2551: VDD = +5 В, VSS = GND, RS = GND.</text>
+  <text x="130" y="952" class="note-text">Земля обеих плат и обоих трансиверов общая.</text>
+
+  <rect x="850" y="810" width="700" height="190" rx="18" class="note"/>
+  <text x="880" y="850" class="note-title">ОБОЗНАЧЕНИЯ CTX И CRX</text>
+  <text x="880" y="888" class="note-text">CTX — вход передачи MCP2551 (официальное имя TXD).</text>
+  <text x="880" y="920" class="note-text">CRX — выход приёма MCP2551 (официальное имя RXD).</text>
+  <text x="880" y="952" class="note-text">PD1 → CTX; CRX → PD0 на обеих платах.</text>
+
+  <rect x="1600" y="810" width="700" height="190" rx="18" class="note"/>
+  <text x="1630" y="850" class="note-title">CAN-ШИНА</text>
+  <text x="1630" y="888" class="note-text">CANH соединить с CANH, CANL — с CANL.</text>
+  <text x="1630" y="920" class="note-text">На двух физических концах линии — по одному</text>
+  <text x="1630" y="952" class="note-text">терминатору 120 Ом. Не добавлять лишние терминаторы.</text>
+
+  <text x="100" y="1045" class="device-sub">Перед монтажом проверьте питание и совместимость уровней RXD с входом STM32. Схема показывает логические соединения и общие требования к питанию.</text>
+</svg>
