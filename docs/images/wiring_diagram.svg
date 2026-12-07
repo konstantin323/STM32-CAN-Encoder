@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1160" viewBox="0 0 2200 1160">
+<defs>
+  <style>
+    .title { font: 700 42px 'DejaVu Sans', Arial, sans-serif; fill: #17212b; }
+    .subtitle { font: 400 22px 'DejaVu Sans', Arial, sans-serif; fill: #526170; }
+    .device-title { font: 700 27px 'DejaVu Sans', Arial, sans-serif; fill: #152536; }
+    .device-sub { font: 600 21px 'DejaVu Sans', Arial, sans-serif; fill: #33475b; }
+    .pin { font: 600 21px 'DejaVu Sans', Arial, sans-serif; fill: #182633; }
+    .small { font: 400 18px 'DejaVu Sans', Arial, sans-serif; fill: #526170; }
+    .note { font: 400 18px 'DejaVu Sans', Arial, sans-serif; fill: #33475b; }
+    .can-label { font: 700 23px 'DejaVu Sans', Arial, sans-serif; }
+    .device { stroke: #253342; stroke-width: 4; }
+    .signal { fill: none; stroke: #168a4a; stroke-width: 6; stroke-linecap: round; }
+    .encoder-signal { fill: none; stroke: #1769d2; stroke-width: 6; stroke-linecap: round; }
+    .canh { fill: none; stroke: #1769d2; stroke-width: 7; stroke-linecap: round; }
+    .canl { fill: none; stroke: #e87916; stroke-width: 7; stroke-linecap: round; }
+    .power { fill: none; stroke: #e23c3c; stroke-width: 6; stroke-linecap: round; }
+    .ground { fill: none; stroke: #222b34; stroke-width: 6; stroke-linecap: round; }
+    .pin-dot { fill: #fff; stroke: #253342; stroke-width: 3; }
+  </style>
+</defs>
+<rect width="2200" height="1160" fill="#ffffff"/>
+<text x="1100" y="75" text-anchor="middle" class="title">Схема подключения энкодера и CAN</text>
+<text x="1100" y="115" text-anchor="middle" class="subtitle">Две платы NUCLEO-F429ZI · два трансивера MCP2551 · LPD3806-600BM</text>
+
+<rect x="40" y="260" width="300" height="720" rx="28" fill="#f5f8fc" class="device"/>
+<text x="190" y="330" text-anchor="middle" class="device-title">Энкодер</text>
+<text x="190" y="368" text-anchor="middle" class="device-sub">LPD3806-600BM</text>
+<text x="270" y="438" text-anchor="end" class="pin">A</text>
+<text x="270" y="508" text-anchor="end" class="pin">B</text>
+<text x="75" y="858" class="pin">VCC</text>
+<text x="75" y="928" class="pin">GND</text>
+<circle cx="340" cy="430" r="7" class="pin-dot"/>
+<circle cx="340" cy="500" r="7" class="pin-dot"/>
+<circle cx="40" cy="850" r="7" class="pin-dot"/>
+<circle cx="40" cy="920" r="7" class="pin-dot"/>
+
+<rect x="410" y="180" width="420" height="820" rx="30" fill="#eaf3ff" class="device"/>
+<text x="620" y="270" text-anchor="middle" class="device-title">STM32F429ZI</text>
+<text x="620" y="310" text-anchor="middle" class="device-sub">NUCLEO-144 · TX</text>
+<text x="445" y="438" class="pin">PD12</text>
+<text x="445" y="468" class="small">TIM4_CH1 · CN12-43</text>
+<text x="445" y="508" class="pin">PD13</text>
+<text x="445" y="538" class="small">TIM4_CH2 · CN12-41</text>
+<text x="790" y="638" text-anchor="end" class="pin">PD1</text>
+<text x="790" y="666" text-anchor="end" class="small">CAN1_TX · CN11-55</text>
+<text x="790" y="708" text-anchor="end" class="pin">PD0</text>
+<text x="790" y="736" text-anchor="end" class="small">CAN1_RX · CN11-57</text>
+<text x="790" y="878" text-anchor="end" class="pin">5V</text>
+<text x="790" y="948" text-anchor="end" class="pin">GND</text>
+<circle cx="410" cy="430" r="7" class="pin-dot"/>
+<circle cx="410" cy="500" r="7" class="pin-dot"/>
+<circle cx="830" cy="650" r="7" class="pin-dot"/>
+<circle cx="830" cy="720" r="7" class="pin-dot"/>
+<circle cx="830" cy="880" r="7" class="pin-dot"/>
+<circle cx="830" cy="920" r="7" class="pin-dot"/>
+
+<rect x="930" y="300" width="260" height="700" rx="26" fill="#fff8df" class="device"/>
+<text x="1060" y="380" text-anchor="middle" class="device-title">MCP2551</text>
+<text x="960" y="638" class="pin">CTX</text>
+<text x="960" y="666" class="small">TXD · pin 1</text>
+<text x="960" y="708" class="pin">CRX</text>
+<text x="960" y="736" class="small">RXD · pin 4</text>
+<text x="960" y="878" class="pin">VCC · pin 3</text>
+<text x="960" y="948" class="pin">GND · pin 2</text>
+<text x="1160" y="778" text-anchor="end" class="pin">CANH · pin 7</text>
+<text x="1160" y="848" text-anchor="end" class="pin">CANL · pin 6</text>
+<circle cx="930" cy="650" r="7" class="pin-dot"/>
+<circle cx="930" cy="720" r="7" class="pin-dot"/>
+<circle cx="930" cy="880" r="7" class="pin-dot"/>
+<circle cx="930" cy="920" r="7" class="pin-dot"/>
+<circle cx="1190" cy="780" r="7" class="pin-dot"/>
+<circle cx="1190" cy="840" r="7" class="pin-dot"/>
+
+<rect x="1310" y="300" width="260" height="700" rx="26" fill="#fff8df" class="device"/>
+<text x="1440" y="380" text-anchor="middle" class="device-title">MCP2551</text>
+<text x="1340" y="778" class="pin">CANH · pin 7</text>
+<text x="1340" y="848" class="pin">CANL · pin 6</text>
+<text x="1340" y="638" class="pin">CTX</text>
+<text x="1340" y="666" class="small">TXD · pin 1</text>
+<text x="1340" y="708" class="pin">CRX</text>
+<text x="1340" y="736" class="small">RXD · pin 4</text>
+<text x="1540" y="878" text-anchor="end" class="pin">VCC · pin 3</text>
+<text x="1540" y="948" text-anchor="end" class="pin">GND · pin 2</text>
+<circle cx="1310" cy="780" r="7" class="pin-dot"/>
+<circle cx="1310" cy="840" r="7" class="pin-dot"/>
+<circle cx="1570" cy="650" r="7" class="pin-dot"/>
+<circle cx="1570" cy="720" r="7" class="pin-dot"/>
+<circle cx="1570" cy="880" r="7" class="pin-dot"/>
+<circle cx="1570" cy="920" r="7" class="pin-dot"/>
+
+<rect x="1660" y="180" width="500" height="820" rx="30" fill="#eaf3ff" class="device"/>
+<text x="1910" y="270" text-anchor="middle" class="device-title">STM32F429ZI</text>
+<text x="1910" y="310" text-anchor="middle" class="device-sub">NUCLEO-144 · RX</text>
+<text x="1695" y="638" class="pin">PD1</text>
+<text x="1695" y="666" class="small">CAN1_TX · CN11-55</text>
+<text x="1695" y="708" class="pin">PD0</text>
+<text x="1695" y="736" class="small">CAN1_RX · CN11-57</text>
+<text x="1695" y="878" class="pin">5V</text>
+<text x="1695" y="948" class="pin">GND</text>
+<circle cx="1660" cy="650" r="7" class="pin-dot"/>
+<circle cx="1660" cy="720" r="7" class="pin-dot"/>
+<circle cx="1660" cy="880" r="7" class="pin-dot"/>
+<circle cx="1660" cy="920" r="7" class="pin-dot"/>
+
+<!-- Все сигнальные соединения на схеме прямые и горизонтальные. -->
+<path d="M340 430 H410" class="encoder-signal"/>
+<path d="M340 500 H410" class="encoder-signal"/>
+<path d="M830 650 H930" class="signal"/>
+<path d="M830 720 H930" class="signal"/>
+<path d="M1570 650 H1660" class="signal"/>
+<path d="M1570 720 H1660" class="signal"/>
+<path d="M1190 780 H1310" class="canh"/>
+<path d="M1190 840 H1310" class="canl"/>
+<text x="1250" y="755" text-anchor="middle" class="can-label" fill="#1769d2">CANH</text>
+<text x="1250" y="875" text-anchor="middle" class="can-label" fill="#e87916">CANL</text>
+<path d="M830 880 H930" class="power"/>
+<path d="M1570 880 H1660" class="power"/>
+
+<!-- Общая земля -->
+<path d="M40 920 V1040 H2160" class="ground"/>
+<path d="M830 920 V1040" class="ground"/>
+<path d="M930 920 V1040" class="ground"/>
+<path d="M1570 920 V1040" class="ground"/>
+<path d="M1660 920 V1040" class="ground"/>
+<text x="1100" y="1025" text-anchor="middle" class="small" fill="#222b34">Общий GND всех узлов</text>
+
+<!-- Питание энкодера выведено отдельно: его напряжение зависит от конкретного экземпляра. -->
+<path d="M40 850 H15" class="power"/>
+<text x="18" y="820" class="small" fill="#e23c3c">+V_ENC</text>
+
+<text x="1100" y="1090" text-anchor="middle" class="note">CTX = TXD (вход передачи MCP2551); CRX = RXD (выход приёма MCP2551).</text>
+<text x="1100" y="1122" text-anchor="middle" class="note">MCP2551 питается от 5 V. VCC энкодера — по маркировке его экземпляра, не подключать к 3V3 без проверки.</text>
+<text x="1100" y="1150" text-anchor="middle" class="note">RS (pin 8) — GND для high-speed mode; 120 Ω между CANH/CANL на двух концах шины.</text>
+</svg>
