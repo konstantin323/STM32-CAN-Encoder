@@ -1,0 +1,69 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug TX",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "openocd",
+            "executable": "${workspaceFolder}/build_TX/CAN.elf",
+            "configFiles": [
+                "interface/stlink.cfg",
+                "target/stm32f4x.cfg"
+            ],
+            "openOCDPreConfigLaunchCommands": [
+                "adapter serial ${input:stlinkTX}"
+            ],
+            "runToEntryPoint": "main",
+            "liveWatch": {
+                "enabled": true,
+                "samplesPerSecond": 4
+            },
+            "svdFile": "${workspaceFolder}/STMDevices/STM32F429xx/STM32F429.svd",
+            "preLaunchTask": "Build TX"
+        },
+        {
+            "name": "Debug RX",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "openocd",
+            "executable": "${workspaceFolder}/build_RX/CAN.elf",
+            "configFiles": [
+                "interface/stlink.cfg",
+                "target/stm32f4x.cfg"
+            ],
+            "openOCDPreConfigLaunchCommands": [
+                "adapter serial ${input:stlinkRX}"
+            ],
+            "runToEntryPoint": "main",
+            "liveWatch": {
+                "enabled": true,
+                "samplesPerSecond": 4
+            },
+            "svdFile": "${workspaceFolder}/STMDevices/STM32F429xx/STM32F429.svd",
+            "preLaunchTask": "Build RX"
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Debug TX + RX",
+            "configurations": [
+                "Debug TX",
+                "Debug RX"
+            ],
+            "stopAll": true
+        }
+    ],
+    "inputs": [
+        {
+            "id": "stlinkTX",
+            "type": "promptString",
+            "description": "ST-LINK serial number (TX)"
+        },
+        {
+            "id": "stlinkRX",
+            "type": "promptString",
+            "description": "ST-LINK serial number (RX)"
+        }
+    ]
+}

@@ -1,0 +1,51 @@
+{
+    "configurations": [
+        {
+            "name": "STM32F429ZI (TX)",
+            "includePath": [
+                "${workspaceFolder}/inc",
+                "${workspaceFolder}/CMSIS/Devices/STM32F4xx/Inc",
+                "${workspaceFolder}/CMSIS/Devices/STM32F4xx/Inc/STM32F429xx",
+                "${workspaceFolder}/CMSIS/Include"
+            ],
+            "defines": [
+                "STM32F429xx",
+                "BOARD_ROLE_TX"
+            ],
+            "compilerPath": "arm-none-eabi-gcc",
+            "compilerArgs": [
+                "-mcpu=cortex-m4",
+                "-mthumb",
+                "-mfpu=fpv4-sp-d16",
+                "-mfloat-abi=hard"
+            ],
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "gcc-arm"
+        },
+        {
+            "name": "STM32F429ZI (RX)",
+            "includePath": [
+                "${workspaceFolder}/inc",
+                "${workspaceFolder}/CMSIS/Devices/STM32F4xx/Inc",
+                "${workspaceFolder}/CMSIS/Devices/STM32F4xx/Inc/STM32F429xx",
+                "${workspaceFolder}/CMSIS/Include"
+            ],
+            "defines": [
+                "STM32F429xx",
+                "BOARD_ROLE_RX"
+            ],
+            "compilerPath": "arm-none-eabi-gcc",
+            "compilerArgs": [
+                "-mcpu=cortex-m4",
+                "-mthumb",
+                "-mfpu=fpv4-sp-d16",
+                "-mfloat-abi=hard"
+            ],
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "gcc-arm"
+        }
+    ],
+    "version": 4
+}
