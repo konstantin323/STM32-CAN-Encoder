@@ -129,7 +129,5 @@
 <path d="M40 850 H15" class="power"/>
 <text x="18" y="820" class="small" fill="#e23c3c">+V_ENC</text>
 
-<text x="1100" y="1090" text-anchor="middle" class="note">CTX = TXD (вход передачи MCP2551); CRX = RXD (выход приёма MCP2551).</text>
-<text x="1100" y="1122" text-anchor="middle" class="note">MCP2551 питается от 5 V. VCC энкодера — по маркировке его экземпляра, не подключать к 3V3 без проверки.</text>
-<text x="1100" y="1150" text-anchor="middle" class="note">RS (pin 8) — GND для high-speed mode; 120 Ω между CANH/CANL на двух концах шины.</text>
+<text x="1100" y="1125" text-anchor="middle" class="note">На обоих концах CAN-шины установите резисторы 120 Ом.</text>
 </svg>

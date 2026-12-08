@@ -37,7 +37,7 @@ git clone https://github.com/konstantin323/STM32-CAN-Encoder.git
 cd STM32-CAN-Encoder
 ```
 
-Вместо Git можно скачать ZIP через Code → Download ZIP и распаковать. Открывать в VS Code нужно каталог с Makefile. Системные файлы находятся в CMSIS/ и STMDevices/ — рядом с Makefile. Включены CMSIS Core для Cortex-M4, заголовки STM32F429, system_stm32f4xx.c, startup_stm32f429xx.s, STM32F429ZITx_FLASH.ld и STM32F429.svd. Отдельно скачивать их не нужно. Сборка ориентирована на GNU Arm GCC, а не на IAR или Keil. Уведомления о лицензиях — в [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+Вместо Git можно скачать ZIP через Code → Download ZIP и распаковать. Открывать в VS Code нужно каталог с Makefile. Системные файлы находятся в CMSIS/ и STMDevices/ — рядом с Makefile. Включены CMSIS Core для Cortex-M4, заголовки STM32F429, system_stm32f4xx.c, startup_stm32f429xx.s, STM32F429ZITx_FLASH.ld и STM32F429.svd. Отдельно скачивать их не нужно. Сборка ориентирована на GNU Arm GCC, а не на IAR или Keil. Тексты лицензий сторонних компонентов находятся в каталоге [LICENSES](../LICENSES/).
 
 ## 3. Сборка
 
